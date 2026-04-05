@@ -136,7 +136,11 @@ export const VideoPlayerPanel = ({ video, users, canManage, onUpdated, onDeleted
       </div>
 
       <p className="muted">{video.description || "No description provided."}</p>
-      <p className="muted">{video.sensitivityReason || "Awaiting analysis."}</p>
+      <p className="muted">
+        {video.status === "failed"
+          ? video.processingError || "Processing failed before analysis completed."
+          : video.sensitivityReason || "Awaiting analysis."}
+      </p>
 
       {video.status === "ready" && streamUrl ? (
         <video className="video-player" controls src={streamUrl} />

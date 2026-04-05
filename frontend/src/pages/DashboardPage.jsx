@@ -79,6 +79,20 @@ export const DashboardPage = () => {
   }, []);
 
   useEffect(() => {
+    const hasPendingVideos = videos.some((video) => video.status === "uploaded" || video.status === "processing");
+
+    if (!hasPendingVideos) {
+      return undefined;
+    }
+
+    const intervalId = window.setInterval(() => {
+      void fetchVideos(filters);
+    }, 5000);
+
+    return () => window.clearInterval(intervalId);
+  }, [filters, videos]);
+
+  useEffect(() => {
     const socket = connectSocket(auth.token);
 
     socket.on("video:updated", (update) => {

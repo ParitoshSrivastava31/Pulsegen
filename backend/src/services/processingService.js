@@ -19,6 +19,7 @@ const emitVideoEvent = (video) => {
     sensitivityReason: video.sensitivityReason,
     processingProgress: video.processingProgress,
     processingStage: video.processingStage,
+    processingError: video.processingError,
     durationSeconds: video.durationSeconds,
     updatedAt: video.updatedAt
   });

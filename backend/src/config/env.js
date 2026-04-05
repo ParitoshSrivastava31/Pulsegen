@@ -17,12 +17,7 @@ export const env = {
   uploadDir: path.resolve(backendRoot, process.env.UPLOAD_DIR || "storage/uploads"),
   processedDir: path.resolve(backendRoot, process.env.PROCESSED_DIR || "storage/processed"),
   thumbnailDir: path.resolve(backendRoot, process.env.THUMBNAIL_DIR || "storage/thumbnails"),
-  maxVideoSizeMb: Number(process.env.MAX_VIDEO_SIZE_MB || 200)
-  ,
-  ffmpegPath:
-    process.env.FFMPEG_PATH ||
-    "C:\\Users\\parit\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffmpeg.exe",
-  ffprobePath:
-    process.env.FFPROBE_PATH ||
-    "C:\\Users\\parit\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffprobe.exe"
+  maxVideoSizeMb: Number(process.env.MAX_VIDEO_SIZE_MB || 200),
+  ffmpegPath: process.env.FFMPEG_PATH || "ffmpeg",
+  ffprobePath: process.env.FFPROBE_PATH || "ffprobe"
 };
