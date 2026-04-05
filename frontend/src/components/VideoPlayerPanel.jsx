@@ -46,8 +46,9 @@ export const VideoPlayerPanel = ({ video, users, canManage, onUpdated, onDeleted
   if (!video) {
     return (
       <section className="panel player-panel">
-        <h2>Player</h2>
-        <p className="muted">Choose a video from the library to inspect details and stream it.</p>
+        <p className="eyebrow">Review</p>
+        <h2>Choose a video to inspect</h2>
+        <p className="muted">Select an item from the library to review metadata, watch playback, and manage access.</p>
       </section>
     );
   }
@@ -108,27 +109,27 @@ export const VideoPlayerPanel = ({ video, users, canManage, onUpdated, onDeleted
       </div>
 
       <div className="detail-grid">
-        <div>
+        <div className="detail-card">
           <strong>Status</strong>
           <p>{video.status}</p>
         </div>
-        <div>
+        <div className="detail-card">
           <strong>Stage</strong>
           <p>{video.processingStage}</p>
         </div>
-        <div>
+        <div className="detail-card">
           <strong>Category</strong>
           <p>{video.category}</p>
         </div>
-        <div>
+        <div className="detail-card">
           <strong>Uploaded By</strong>
           <p>{video.uploadedBy?.name || "Unknown"}</p>
         </div>
-        <div>
+        <div className="detail-card">
           <strong>Visibility</strong>
           <p>{video.visibility}</p>
         </div>
-        <div>
+        <div className="detail-card">
           <strong>Assigned Users</strong>
           <p>{video.assignedUsers?.map((user) => user.name).join(", ") || "None"}</p>
         </div>
@@ -193,7 +194,7 @@ export const VideoPlayerPanel = ({ video, users, canManage, onUpdated, onDeleted
                     type="checkbox"
                   />
                   <span>
-                    {user.name} · {user.role}
+                    {user.name} | {user.role}
                   </span>
                 </label>
               ))}

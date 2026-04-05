@@ -1,5 +1,12 @@
 export const VideoFilters = ({ filters, onChange }) => (
   <section className="panel filters-panel">
+    <div className="panel-header">
+      <div>
+        <p className="eyebrow">Filters</p>
+        <h2>Refine the library</h2>
+      </div>
+      <span className="pill">Live results</span>
+    </div>
     <div className="filter-grid">
       <label>
         Search

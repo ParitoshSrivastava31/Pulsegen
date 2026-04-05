@@ -41,7 +41,9 @@ export const AdminPanel = ({
         <div>
           <p className="eyebrow">Admin</p>
           <h2>Team and settings</h2>
+          <p className="muted">Manage people, upload limits, and default workspace behavior.</p>
         </div>
+        <span className="pill">Admin only</span>
       </div>
 
       <div className="admin-grid">

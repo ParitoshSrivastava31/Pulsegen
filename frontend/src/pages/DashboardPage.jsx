@@ -38,7 +38,11 @@ export const DashboardPage = () => {
           return response.data.videos[0] || null;
         }
 
-        return response.data.videos.find((video) => video._id === currentSelected._id) || response.data.videos[0] || null;
+        return (
+          response.data.videos.find((video) => video._id === currentSelected._id) ||
+          response.data.videos[0] ||
+          null
+        );
       });
     } catch (requestError) {
       setError(requestError.response?.data?.message || "Failed to load videos");
@@ -131,20 +135,28 @@ export const DashboardPage = () => {
   };
 
   const apiUrl = useMemo(() => apiBaseUrl, []);
+  const readyVideos = videos.filter((video) => video.status === "ready").length;
+  const flaggedVideos = videos.filter((video) => video.sensitivity === "flagged").length;
+  const processingVideos = videos.filter((video) => video.status === "processing").length;
 
   return (
     <div className="shell dashboard-shell">
-      <header className="topbar">
+      <header className="topbar hero-panel">
         <div>
           <p className="eyebrow">Organization</p>
           <h1>{organization?.name || auth.user?.organizationId}</h1>
           <p className="muted">Code: {auth.user?.organizationId}</p>
+          <div className="hero-metrics">
+            <span className="hero-metric">{videos.length} total videos</span>
+            <span className="hero-metric">{processingVideos} in pipeline</span>
+            <span className="hero-metric">{readyVideos} ready to stream</span>
+          </div>
         </div>
         <div className="topbar-actions">
           <div className="identity-card">
             <strong>{auth.user?.name}</strong>
             <span>
-              {auth.user?.role} · {auth.user?.email}
+              {auth.user?.role} | {auth.user?.email}
             </span>
           </div>
           <button className="secondary-button" onClick={logout} type="button">
@@ -159,14 +171,17 @@ export const DashboardPage = () => {
         <article className="stat-card">
           <span>Total videos</span>
           <strong>{videos.length}</strong>
+          <small>Across your accessible workspace library</small>
         </article>
         <article className="stat-card">
           <span>Ready to stream</span>
-          <strong>{videos.filter((video) => video.status === "ready").length}</strong>
+          <strong>{readyVideos}</strong>
+          <small>Processed and available for playback</small>
         </article>
         <article className="stat-card">
           <span>Flagged content</span>
-          <strong>{videos.filter((video) => video.sensitivity === "flagged").length}</strong>
+          <strong>{flaggedVideos}</strong>
+          <small>Requires review before broader access</small>
         </article>
       </section>
 

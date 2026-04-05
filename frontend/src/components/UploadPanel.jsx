@@ -79,6 +79,7 @@ export const UploadPanel = ({ canUpload, onUploaded, users, organization }) => {
   if (!canUpload) {
     return (
       <section className="panel">
+        <p className="eyebrow">Upload</p>
         <h2>Upload access</h2>
         <p className="muted">Your current role is read-only. Editors and admins can upload new videos.</p>
       </section>
@@ -91,7 +92,9 @@ export const UploadPanel = ({ canUpload, onUploaded, users, organization }) => {
         <div>
           <p className="eyebrow">Upload</p>
           <h2>Add a new video</h2>
+          <p className="muted">Attach metadata, set visibility, and route access before the processing pipeline begins.</p>
         </div>
+        <span className="pill">Editors and admins</span>
       </div>
 
       <form className="upload-form" onSubmit={submit}>
@@ -131,7 +134,7 @@ export const UploadPanel = ({ canUpload, onUploaded, users, organization }) => {
                   type="checkbox"
                 />
                 <span>
-                  {user.name} · {user.role}
+                  {user.name} | {user.role}
                 </span>
               </label>
             ))}
